@@ -25,8 +25,8 @@ export const CropIndicator: React.FC<{
       ? fitElementSizeInContainer({
           containerSize: videoSize,
           elementSize: {
-            width: 350,
-            height: 400,
+            width: rightSide.width,
+            height: rightSide.height,
           },
         })
       : null;

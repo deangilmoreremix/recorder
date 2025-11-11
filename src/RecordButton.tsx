@@ -11,6 +11,26 @@ export type MediaSources = {
   [key in Prefix]: MediaStream | null;
 };
 
+// Function to find the first supported MIME type
+const getSupportedMimeType = (
+  prefix: Prefix,
+  codecs: "vp8" | "vp9" | "h264",
+) => {
+  const types = [
+    prefix === WEBCAM_PREFIX
+      ? `video/webm;codecs=${codecs},opus`
+      : `video/webm;codecs=${codecs}`,
+    "video/webm",
+  ];
+
+  for (const type of types) {
+    if (MediaRecorder.isTypeSupported(type)) {
+      return type;
+    }
+  }
+  return undefined;
+};
+
 const mediaRecorderOptions: MediaRecorderOptions = {
   audioBitsPerSecond: 128000,
   videoBitsPerSecond: 8 * 4000000,
@@ -73,9 +93,12 @@ export const RecordButton: React.FC<{
         }
 
         const mimeType =
-          prefix === WEBCAM_PREFIX
-            ? "video/webm;codecs=vp8,opus"
-            : "video/webm;codecs=vp8";
+          getSupportedMimeType(prefix, "vp9") ??
+          getSupportedMimeType(prefix, "vp8");
+
+        if (mimeType === undefined) {
+          throw new Error("No supported MIME type found");
+        }
 
         const completeMediaRecorderOptions = {
           ...mediaRecorderOptions,
