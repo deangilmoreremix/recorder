@@ -5,6 +5,7 @@ import type { MediaSources, RecordingStatus } from "./RecordButton";
 import { RecordButton } from "./RecordButton";
 import { Timer } from "./Timer";
 import { fetchProjectFolders } from "./actions/fetch-project-folders";
+import { LogoutButton } from "./components/LogoutButton";
 import { NewFolderDialog } from "./components/NewFolderDialog";
 import { ProcessStatus, ProcessingStatus } from "./components/ProcessingStatus";
 import { SelectedFolder } from "./components/SelectedFolder";
@@ -132,6 +133,7 @@ export const TopBar: React.FC<{
           </a>
         </Button>
       ) : null}
+      <LogoutButton />
     </div>
   );
 };
